@@ -53,9 +53,9 @@ function HeatmapOverlaySvg() {
 
 const INTENSITY_SCALE = [
   { label: 'Very high', sub: '>80%' },
-  { label: 'High', sub: '60–80%' },
-  { label: 'Medium', sub: '40–60%' },
-  { label: 'Low', sub: '20–40%' },
+  { label: 'High', sub: '60 to 80%' },
+  { label: 'Medium', sub: '40 to 60%' },
+  { label: 'Low', sub: '20 to 40%' },
   { label: 'Very low', sub: '<20%' },
 ]
 

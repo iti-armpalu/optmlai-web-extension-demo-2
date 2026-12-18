@@ -227,7 +227,7 @@ export function ReportDrawer({ report, isOpen, onClose, analysisStatus, creative
               className="h-7 gap-1.5 text-xs bg-primary hover:bg-primary/90 text-primary-foreground border-0"
             >
               <Lock className="w-3 h-3" />
-              Analysis pending — confirm details
+              Analysis pending: confirm details
             </Button>
           ) : (
             <div className="flex items-center gap-2">
@@ -345,7 +345,7 @@ export function ReportDrawer({ report, isOpen, onClose, analysisStatus, creative
               <div className="flex items-center gap-3 flex-wrap">
                 <div className="flex items-center gap-1.5 text-muted-foreground">
                   <Clock className="w-3 h-3" />
-                  <span className="text-label">{report ? formatTimestamp(report.createdAt) : '—'}</span>
+                  <span className="text-label">{report ? formatTimestamp(report.createdAt) : ''}</span>
                 </div>
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <Tag className="w-3 h-3 text-muted-foreground flex-shrink-0" />

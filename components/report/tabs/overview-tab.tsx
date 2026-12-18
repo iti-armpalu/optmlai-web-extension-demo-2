@@ -34,8 +34,8 @@ const SCORE_LEVELS = {
 }
 
 const SCORE_TOOLTIPS = {
-    visual: 'Measures predicted attention capture based on saliency modelling — how well the creative stops the eye.',
-    cognitive: 'Measures how quickly and clearly the message can be processed — how easy it is to understand what the creative is saying.',
+    visual: 'Measures predicted attention capture based on saliency modelling: how well the creative stops the eye.',
+    cognitive: 'Measures how quickly and clearly the message can be processed: how easy it is to understand what the creative is saying.',
 }
 
 function scoreLevel(score: number, type: 'visual' | 'cognitive') {
@@ -177,7 +177,7 @@ export function OverviewTab({ data, report, analysisStatus, onGoToContexts, onCo
                 {data.fixes.length === 0 ? (
                     <div className="flex items-center gap-2.5 px-4 py-3 rounded-lg border border-good/20 bg-good-bg">
                         <CheckCircle2 className="w-4 h-4 text-good flex-shrink-0" />
-                        <p className="text-xs text-good-ink">No structural issues detected — this creative is structurally sound.</p>
+                        <p className="text-xs text-good-ink">No structural issues detected. This creative is structurally sound.</p>
                     </div>
                 ) : (
                     <div className="grid grid-cols-2 gap-4 items-start">
@@ -237,7 +237,7 @@ export function OverviewTab({ data, report, analysisStatus, onGoToContexts, onCo
                                 </p>
                             </div>
                             <p className="text-xs text-muted-foreground">
-                                See how this creative performs across placements — per-channel recommendations and what to fix per context.
+                                See how this creative performs across placements, with per-channel recommendations and what to fix in each.
                             </p>
                         </div>
                         <Button size="sm" variant="outline" className="gap-1.5 flex-shrink-0" onClick={onGoToContexts}>

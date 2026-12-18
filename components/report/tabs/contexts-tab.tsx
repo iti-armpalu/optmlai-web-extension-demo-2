@@ -95,7 +95,7 @@ function InlineCard({ ctx, report }: { ctx: ContextCard; report: Report }) {
                         <div className="space-y-2">
                             {ctx.status === 'run-it' ? (
                                 <p className="text-xs text-muted-foreground/50">
-                                    This creative is well matched to this environment — no changes required.
+                                    This creative is well matched to this environment. No changes required.
                                 </p>
                             ) : (
                                 ctx.notes.map((obs, i) => (

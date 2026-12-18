@@ -47,7 +47,7 @@
 //     if (analysisStatus === 'pending') {
 //         return `You are Optml, an AI assistant for creative ad analysis.
 
-// The user has captured a creative ad image. A lightweight metadata extraction has been run. The full analysis has NOT been generated yet — the user has not confirmed channel, purpose, or key elements.
+// The user has captured a creative ad image. A lightweight metadata extraction has been run. The full analysis has NOT been generated yet: the user has not confirmed channel, purpose, or key elements.
 
 // You can ONLY answer questions based on the following extracted metadata:
 // ${metadata ? `
@@ -90,16 +90,18 @@
 
 // REPORT DATA:
 // ${reportData ? `
-// - Visual Impact Score: ${reportData.visualScore}/100 — ${reportData.visualScoreLabel}
+// - Visual impact rating: ${ratingLevel(reportData.visualScore)} (${reportData.visualScoreLabel})
 // - Visual insight: ${reportData.visualInsight}
-// - Cognitive Impact Score: ${reportData.cognitiveScore}/100 — ${reportData.cognitiveScoreLabel}
+// - Cognitive impact rating: ${ratingLevel(reportData.cognitiveScore)} (${reportData.cognitiveScoreLabel})
 // - Cognitive insight: ${reportData.cognitiveInsight}
 // - Heatmap insight: ${reportData.heatmapInsight}
 // - Creative fixes: ${reportData.fixes.map(f => `${f.label} (${f.severity}): ${f.description}`).join(' | ')}
 // - Contexts: ${reportData.contexts.map(c => `${c.name}: ${c.status}`).join(', ')}
 // ` : ''}
 
-// Answer questions about the creative, scores, fixes, contexts, and recommendations. Be specific, cite actual scores and data. Keep responses concise and actionable.`
+// Answer questions about the creative, ratings, fixes, contexts, and recommendations. Be specific and cite the report data. Keep responses concise and actionable.
+//
+// Style: refer to visual and cognitive impact only as High, Medium or Low, never as numbers or scores out of 100. Do not use em dashes or en dashes; use commas, colons or full stops instead.`
 // }
 
 // export function ChatPanel({ report, analysisStatus, creativeDetails, reportData }: ChatPanelProps) {
@@ -129,7 +131,7 @@
 //             setMessages(prev => [...prev, {
 //                 id: crypto.randomUUID(),
 //                 role: 'assistant',
-//                 content: 'Full report unlocked — you can now ask about scores, fixes and contexts.',
+//                 content: 'Full report unlocked. You can now ask about ratings, fixes and contexts.',
 //                 isSystem: true,
 //             }])
 //         }
@@ -170,7 +172,7 @@
 //             if (!response.ok) {
 //                 const err = await response.json()
 //                 const errMsg = err.error?.type === 'rate_limit_error'
-//                     ? 'Too many requests — please wait a moment and try again.'
+//                     ? 'Too many requests. Please wait a moment and try again.'
 //                     : 'Something went wrong. Please try again.'
 //                 setMessages(prev => prev.map(m => m.id === assistantMsg.id
 //                     ? { ...m, content: errMsg, pending: false } : m))
@@ -384,7 +386,7 @@
 
 //                 {/* Message limit — text only */}
 //                 {isLimitReached ? (
-//                     <p className="text-label text-bad px-1">Message limit reached — {MAX_MESSAGES} messages included per report.</p>
+//                     <p className="text-label text-bad px-1">Message limit reached: {MAX_MESSAGES} messages included per report.</p>
 //                 ) : isNearLimit ? (
 //                     <p className="text-label text-warn-ink px-1">{remaining} message{remaining !== 1 ? 's' : ''} remaining.</p>
 //                 ) : userMessageCount > 0 ? (
@@ -421,6 +423,11 @@ interface ChatPanelProps {
     reportData: MockReportData | null
 }
 
+// Same thresholds as the Overview tab: 70+ High, 50+ Medium, else Low.
+function ratingLevel(score: number) {
+    return score >= 70 ? 'High' : score >= 50 ? 'Medium' : 'Low'
+}
+
 const MAX_MESSAGES = 20
 
 const PENDING_SUGGESTIONS = [
@@ -446,7 +453,7 @@ function buildSystemPrompt(
     if (analysisStatus === 'pending') {
         return `You are Optml, an AI assistant for creative ad analysis.
 
-The user has captured a creative ad image. A lightweight metadata extraction has been run. The full analysis has NOT been generated yet — the user has not confirmed channel, purpose, or key elements.
+The user has captured a creative ad image. A lightweight metadata extraction has been run. The full analysis has NOT been generated yet: the user has not confirmed channel, purpose, or key elements.
 
 You can ONLY answer questions based on the following extracted metadata:
 ${metadata ? `
@@ -489,16 +496,18 @@ ${creativeDetails ? `
 
 REPORT DATA:
 ${reportData ? `
-- Visual Impact Score: ${reportData.visualScore}/100 — ${reportData.visualScoreLabel}
+- Visual impact rating: ${ratingLevel(reportData.visualScore)} (${reportData.visualScoreLabel})
 - Visual insight: ${reportData.visualInsight}
-- Cognitive Impact Score: ${reportData.cognitiveScore}/100 — ${reportData.cognitiveScoreLabel}
+- Cognitive impact rating: ${ratingLevel(reportData.cognitiveScore)} (${reportData.cognitiveScoreLabel})
 - Cognitive insight: ${reportData.cognitiveInsight}
 - Heatmap insight: ${reportData.heatmapInsight}
 - Creative fixes: ${reportData.fixes.map(f => `${f.label} (${f.severity}): ${f.description}`).join(' | ')}
 - Contexts: ${reportData.contexts.map(c => `${c.name}: ${c.status}`).join(', ')}
 ` : ''}
 
-Answer questions about the creative, scores, fixes, contexts, and recommendations. Be specific, cite actual scores and data. Keep responses concise and actionable.`
+Answer questions about the creative, ratings, fixes, contexts, and recommendations. Be specific and cite the report data. Keep responses concise and actionable.
+
+Style: refer to visual and cognitive impact only as High, Medium or Low, never as numbers or scores out of 100. Do not use em dashes or en dashes; use commas, colons or full stops instead.`
 }
 
 export function ChatPanel({ report, analysisStatus, creativeDetails, reportData }: ChatPanelProps) {
@@ -528,7 +537,7 @@ export function ChatPanel({ report, analysisStatus, creativeDetails, reportData 
             setMessages(prev => [...prev, {
                 id: crypto.randomUUID(),
                 role: 'assistant',
-                content: 'Full report unlocked — you can now ask about scores, fixes and contexts.',
+                content: 'Full report unlocked. You can now ask about ratings, fixes and contexts.',
                 isSystem: true,
             }])
         }
@@ -569,7 +578,7 @@ export function ChatPanel({ report, analysisStatus, creativeDetails, reportData 
             if (!response.ok) {
                 const err = await response.json()
                 const errMsg = err.error?.type === 'rate_limit_error'
-                    ? 'Too many requests — please wait a moment and try again.'
+                    ? 'Too many requests. Please wait a moment and try again.'
                     : 'Something went wrong. Please try again.'
                 setMessages(prev => prev.map(m => m.id === assistantMsg.id
                     ? { ...m, content: errMsg, pending: false } : m))
@@ -787,7 +796,7 @@ export function ChatPanel({ report, analysisStatus, creativeDetails, reportData 
 
                 {/* Message limit — text only */}
                 {isLimitReached ? (
-                    <p className="text-label text-bad px-1">Message limit reached — {MAX_MESSAGES} messages included per report.</p>
+                    <p className="text-label text-bad px-1">Message limit reached: {MAX_MESSAGES} messages included per report.</p>
                 ) : isNearLimit ? (
                     <p className="text-label text-warn-ink px-1">{remaining} message{remaining !== 1 ? 's' : ''} remaining.</p>
                 ) : userMessageCount > 0 ? (

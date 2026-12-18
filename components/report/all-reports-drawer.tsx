@@ -258,7 +258,7 @@ export function AllReportsDrawer({
                                 className="h-8 text-xs border rounded-md px-2 bg-background text-foreground">
                                 <option value="newest">Newest first</option>
                                 <option value="oldest">Oldest first</option>
-                                <option value="name">Name A–Z</option>
+                                <option value="name">Name A to Z</option>
                             </select>
 
                             {/* View toggle */}

@@ -96,9 +96,9 @@ export function CaptureConfirm({
                                     </p>
                                 ) : (
                                     <p className="text-label text-destructive leading-snug">
-                                        You have no credits remaining —{' '}
+                                        You have no credits remaining.{' '}
                                         <button className="font-semibold underline underline-offset-2 hover:opacity-80 transition-opacity">
-                                            purchase more to continue
+                                            Buy more to continue
                                         </button>
                                     </p>
                                 )}

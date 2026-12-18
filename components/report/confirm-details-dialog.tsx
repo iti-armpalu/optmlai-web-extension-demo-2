@@ -316,9 +316,9 @@ export function ConfirmDetailsDialog({
             </div>
             <DialogDescription className="text-xs text-muted-foreground mt-0.5">
               {isReadOnly
-                ? 'Analysis confirmed — these details are locked and read-only.'
+                ? 'Analysis confirmed. These details are locked and read-only.'
                 : step === 1
-                  ? 'Verify the elements the system detected — adjust any that are incorrect before continuing.'
+                  ? 'Verify the elements the system detected. Adjust any that are incorrect before continuing.'
                   : 'Select the channel and purpose for this creative.'}
             </DialogDescription>
           </DialogHeader>
@@ -334,7 +334,7 @@ export function ConfirmDetailsDialog({
                 <div className="flex items-center justify-between px-4 border-b bg-white flex-shrink-0" style={{ height: 44 }}>
                   <p className="text-xs font-medium text-foreground">
                     {isReadOnly
-                      ? 'Confirmed elements — read-only'
+                      ? 'Confirmed elements (read-only)'
                       : drawingCategory
                         ? <span className="text-foreground">Click and drag on the image to draw a {drawingCategory} element</span>
                         : 'Click a box to select · Drag corners to resize'}
@@ -616,7 +616,7 @@ export function ConfirmDetailsDialog({
                   <div className="space-y-1">
                     <p className="text-sm font-medium">Channel & Purpose</p>
                     <p className="text-xs text-muted-foreground leading-relaxed max-w-[240px]">
-                      Channel and purpose selection with add/remove options — follow Andrej's implementation.
+                      Channel and purpose selection with add/remove options. Follow Andrej's implementation.
                     </p>
                   </div>
                 </div>

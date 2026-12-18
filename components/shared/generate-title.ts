@@ -15,7 +15,7 @@ export function generateTitle(report: Report): string {
 
     for (const [key, title] of Object.entries(intentMap)) {
         if (report.metadata.inferredIntent.includes(key)) {
-            return `${title} — ${report.metadata.format}`
+            return `${title} · ${report.metadata.format}`
         }
     }
 

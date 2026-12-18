@@ -129,7 +129,7 @@ export function UserDialog({
                                 <div className="space-y-1">
                                     <p className="text-sm font-medium">Account settings</p>
                                     <p className="text-xs text-muted-foreground leading-relaxed">
-                                        Profile, security, password and account management — follow Andrej's implementation.
+                                        Profile, security, password and account management. Follow Andrej's implementation.
                                     </p>
                                 </div>
                             </div>
@@ -143,7 +143,7 @@ export function UserDialog({
                                 <div className="space-y-1">
                                     <p className="text-sm font-medium">Plans & Credits</p>
                                     <p className="text-xs text-muted-foreground leading-relaxed">
-                                        Subscription plans, credit balance, extra credits and billing — follow Andrej's implementation.
+                                        Subscription plans, credit balance, extra credits and billing. Follow Andrej's implementation.
                                     </p>
                                 </div>
                             </div>
@@ -157,7 +157,7 @@ export function UserDialog({
                                 <div className="space-y-1">
                                     <p className="text-sm font-medium">Usage</p>
                                     <p className="text-xs text-muted-foreground leading-relaxed">
-                                        Credit history, usage per report and invoice links — follow Andrej's implementation.
+                                        Credit history, usage per report and invoice links. Follow Andrej's implementation.
                                     </p>
                                 </div>
                             </div>
