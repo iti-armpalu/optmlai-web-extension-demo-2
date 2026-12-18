@@ -1,4 +1,5 @@
 'use client'
+import { OptmlMark } from '@/components/brand/optml-mark'
 
 import { useState, useEffect, useRef, type RefObject } from 'react'
 import {
@@ -109,7 +110,7 @@ function AuthGateDialog({ onClose, onLogin }: { onClose: () => void; onLogin: ()
           <Button className="w-full h-9 text-sm" onClick={onLogin}>Create account</Button>
           <Button variant="outline" className="w-full h-9 text-sm" onClick={onLogin}>Log in</Button>
         </div>
-        <p className="text-[11px] text-muted-foreground text-center">Get 3 free credits on signup</p>
+        <p className="text-label text-muted-foreground text-center">Get 3 free credits on signup</p>
       </div>
     </div>
   )
@@ -144,11 +145,11 @@ function ReportRow({
 
   const statusDot = report.status === 'complete'
     ? analysisStatus === 'complete'
-      ? 'bg-green-500'
-      : 'bg-amber-400'
+      ? 'bg-good'
+      : 'bg-warn'
     : report.status === 'extracting'
-      ? 'bg-amber-400 animate-pulse'
-      : 'bg-amber-400'
+      ? 'bg-warn animate-pulse'
+      : 'bg-warn'
 
   return (
     <div className="flex items-center gap-2.5 px-2 py-2 rounded-lg hover:bg-white/60 transition-colors group">
@@ -184,7 +185,7 @@ function ReportRow({
             {generateTitle(report)}
           </p>
         )}
-        <p className="text-[10px] text-muted-foreground mt-0.5">
+        <p className="text-label text-muted-foreground mt-0.5">
           {report.status === 'extracting' ? 'Extracting…'
             : report.status === 'error' ? 'Failed'
               : formatRelativeTime(report.createdAt)}
@@ -291,16 +292,11 @@ export function OptmlSidebar({
         {/* ── Brand Identity Block ── */}
         <div className="px-4 py-4 border-b flex-shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-lg bg-neutral-900 flex items-center justify-center flex-shrink-0">
-              <svg viewBox="0 0 16 16" fill="none" className="w-4 h-4">
-                <rect x="1" y="1" width="6" height="6" rx="1.5" fill="white" />
-                <rect x="9" y="1" width="6" height="6" rx="1.5" fill="white" opacity="0.5" />
-                <rect x="1" y="9" width="6" height="6" rx="1.5" fill="white" opacity="0.5" />
-                <rect x="9" y="9" width="6" height="6" rx="1.5" fill="white" opacity="0.25" />
-              </svg>
+            <div className="w-7 h-7 rounded-[23.4%] bg-primary text-primary-foreground flex items-center justify-center flex-shrink-0">
+              <OptmlMark className="size-4" />
             </div>
             <span className="text-sm font-semibold tracking-tight">Optml</span>
-            <Badge variant="secondary" className="ml-2 text-[10px] px-2 h-4 font-medium">Beta</Badge>
+            <Badge variant="secondary" className="ml-2 text-label px-2 h-4 font-medium">Beta</Badge>
             <button
               onClick={onClose}
               className="ml-auto w-7 h-7 flex items-center justify-center rounded-lg hover:bg-muted transition-colors"
@@ -316,7 +312,7 @@ export function OptmlSidebar({
 
           {/* ── Capture Actions ── */}
           <div className="px-4 pt-4 pb-3">
-            <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider mb-2.5">
+            <p className="text-label font-medium text-muted-foreground uppercase tracking-wider mb-2.5">
               New capture
             </p>
             <div className="grid grid-cols-2 gap-2">
@@ -329,7 +325,7 @@ export function OptmlSidebar({
                       className="relative flex flex-col items-center justify-center gap-1.5 rounded-xl border bg-white/70 hover:bg-white transition-colors py-3.5 px-2 text-center group disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       <Icon className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
-                      <span className="text-[11px] font-medium text-muted-foreground group-hover:text-foreground leading-tight transition-colors">
+                      <span className="text-label font-medium text-muted-foreground group-hover:text-foreground leading-tight transition-colors">
                         {label}
                       </span>
 
@@ -349,17 +345,17 @@ export function OptmlSidebar({
           {/* ── Recent Reports ── */}
           <div className="px-4 pt-3 pb-4 flex flex-col gap-1.5">
             <div className="flex items-center justify-between mb-1">
-              <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
+              <p className="text-label font-medium text-muted-foreground uppercase tracking-wider">
                 Recent reports
               </p>
               {reports.length > 0 && (
-                <Badge variant="secondary" className="text-[10px] px-1.5 h-4">{reports.length}</Badge>
+                <Badge variant="secondary" className="text-label px-1.5 h-4">{reports.length}</Badge>
               )}
             </div>
 
             {/* Logged out — hide reports */}
             {!isLoggedIn ? (
-              <p className="text-[11px] text-muted-foreground py-2">
+              <p className="text-label text-muted-foreground py-2">
                 Sign in to view your reports
               </p>
 
@@ -371,7 +367,7 @@ export function OptmlSidebar({
                 </div>
                 <div>
                   <p className="text-xs font-medium">No reports yet</p>
-                  <p className="text-[11px] text-muted-foreground mt-0.5">Capture a creative to get started</p>
+                  <p className="text-label text-muted-foreground mt-0.5">Capture a creative to get started</p>
                 </div>
               </div>
 
@@ -396,7 +392,7 @@ export function OptmlSidebar({
             {isLoggedIn && (
               <button
                 onClick={onShowAllReports}
-                className="flex items-center justify-between w-full px-2 py-1.5 rounded-lg text-[11px] text-muted-foreground hover:text-foreground hover:bg-white/60 transition-colors mt-1"
+                className="flex items-center justify-between w-full px-2 py-1.5 rounded-lg text-label text-muted-foreground hover:text-foreground hover:bg-white/60 transition-colors mt-1"
               >
                 <span>View all reports {reports.length > 0 && `(${reports.length})`}</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -419,7 +415,7 @@ export function OptmlSidebar({
                 </Avatar>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-semibold truncate">{MOCK_USER.name}</p>
-                  <p className="text-[10px] text-muted-foreground truncate">
+                  <p className="text-label text-muted-foreground truncate">
                     {MOCK_USER.email}
                   </p>
                 </div>
@@ -445,7 +441,7 @@ export function OptmlSidebar({
             <div className="space-y-2 px-1">
               <Button className="w-full h-9 text-sm" onClick={() => setIsLoggedIn(true)}>Sign up</Button>
               <Button variant="outline" className="w-full h-9 text-sm" onClick={() => setIsLoggedIn(true)}>Log in</Button>
-              <p className="text-[11px] text-muted-foreground text-center">Get 3 free credits on signup</p>
+              <p className="text-label text-muted-foreground text-center">Get 3 free credits on signup</p>
             </div>
           )}
         </div>

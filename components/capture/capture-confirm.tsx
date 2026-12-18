@@ -56,7 +56,7 @@ export function CaptureConfirm({
                 ) : (
                     <div className="flex flex-col items-center justify-center gap-2 text-muted-foreground py-8 w-full">
                         <ImageIcon className="w-6 h-6" />
-                        <span className="text-[11px]">Preview unavailable</span>
+                        <span className="text-label">Preview unavailable</span>
                     </div>
                 )}
 
@@ -64,7 +64,7 @@ export function CaptureConfirm({
                 {isProcessing && (
                     <div className="absolute inset-0 bg-background/60 backdrop-blur-[2px] flex flex-col items-center justify-center gap-2">
                         <Loader2 className="w-5 h-5 animate-spin text-foreground" />
-                        <span className="text-[11px] font-medium text-foreground">Extracting metadata…</span>
+                        <span className="text-label font-medium text-foreground">Extracting metadata…</span>
                     </div>
                 )}
             </div>
@@ -85,7 +85,7 @@ export function CaptureConfirm({
                             <Coins className={`w-3.5 h-3.5 mt-0.5 flex-shrink-0 ${hasCredits ? 'text-muted-foreground' : 'text-destructive'}`} />
                             <div className="flex-1 min-w-0">
                                 {hasCredits ? (
-                                    <p className="text-[11px] text-muted-foreground leading-snug">
+                                    <p className="text-label text-muted-foreground leading-snug">
                                         Running this report uses{' '}
                                         <span className="font-semibold text-foreground">1 credit</span>.
                                         You have{' '}
@@ -95,10 +95,10 @@ export function CaptureConfirm({
                                         remaining.
                                     </p>
                                 ) : (
-                                    <p className="text-[11px] text-destructive leading-snug">
-                                        You have no credits remaining —{' '}
+                                    <p className="text-label text-destructive leading-snug">
+                                        You have no credits remaining.{' '}
                                         <button className="font-semibold underline underline-offset-2 hover:opacity-80 transition-opacity">
-                                            purchase more to continue
+                                            Buy more to continue
                                         </button>
                                     </p>
                                 )}
@@ -183,11 +183,11 @@ function ProcessingStep({
     return (
         <div className="flex items-center gap-2">
             <div className="w-4 h-4 flex items-center justify-center flex-shrink-0">
-                {done && <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />}
-                {loading && <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-500" />}
+                {done && <CheckCircle2 className="w-3.5 h-3.5 text-good" />}
+                {loading && <Loader2 className="w-3.5 h-3.5 animate-spin text-muted-foreground" />}
                 {pending && <div className="w-2 h-2 rounded-full bg-muted-foreground/30" />}
             </div>
-            <span className={`text-[11px] transition-colors duration-300 ${done ? 'text-foreground' : loading ? 'text-foreground' : 'text-muted-foreground/40'}`}>
+            <span className={`text-label transition-colors duration-300 ${done ? 'text-foreground' : loading ? 'text-foreground' : 'text-muted-foreground/40'}`}>
                 {label}
             </span>
         </div>

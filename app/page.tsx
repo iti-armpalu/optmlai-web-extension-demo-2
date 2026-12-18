@@ -6,7 +6,7 @@ export default function Page() {
         {/* Page label */}
         <div>
           <h1 className="text-sm font-medium text-neutral-400 uppercase tracking-widest">
-            Optml — Test Canvas
+            Optml · Test Canvas
           </h1>
           <p className="text-xs text-neutral-400 mt-1">
             Use the Optml button (bottom-right) to capture any of these creatives.

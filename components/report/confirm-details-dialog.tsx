@@ -64,17 +64,17 @@ const BOX_BG = 'rgba(52,211,153,0.07)'
 const BOX_ACTIVE_BG = 'rgba(52,211,153,0.18)'
 
 const DOT_COLORS: Record<ElementCategory, string> = {
-  Logo: 'bg-purple-400',
-  Tagline: 'bg-blue-400',
-  Imagery: 'bg-green-400',
-  'CTA button': 'bg-amber-400',
+  Logo: 'bg-zinc-900',
+  Tagline: 'bg-zinc-600',
+  Imagery: 'bg-zinc-400',
+  'CTA button': 'bg-zinc-300',
 }
 
 const CATEGORY_TEXT: Record<ElementCategory, string> = {
-  Logo: 'text-purple-600',
-  Tagline: 'text-blue-600',
-  Imagery: 'text-green-600',
-  'CTA button': 'text-amber-600',
+  Logo: 'text-foreground',
+  Tagline: 'text-foreground',
+  Imagery: 'text-foreground',
+  'CTA button': 'text-foreground',
 }
 
 const CHANNELS = [
@@ -112,7 +112,7 @@ function StepIndicator({ step, locked, onStepClick }: {
   return (
     <div className="flex items-center gap-2 mr-6">
       {locked && (
-        <Badge variant="secondary" className="text-[10px] gap-1 h-5 mr-1">
+        <Badge variant="secondary" className="text-label gap-1 h-5 mr-1">
           <Lock className="w-2.5 h-2.5" /> Locked
         </Badge>
       )}
@@ -122,7 +122,7 @@ function StepIndicator({ step, locked, onStepClick }: {
         return (
           <div key={n} className="flex items-center gap-2">
             <button onClick={() => onStepClick(n)} className="flex items-center gap-1.5 hover:opacity-70 transition-opacity">
-              <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-semibold transition-colors ${isDone ? 'bg-green-500 text-white' : isActive ? 'bg-foreground text-background' : 'bg-muted text-muted-foreground'
+              <div className={`w-5 h-5 rounded-full flex items-center justify-center text-label font-semibold transition-colors ${isDone ? 'bg-primary text-primary-foreground' : isActive ? 'bg-foreground text-background' : 'bg-muted text-muted-foreground'
                 }`}>
                 {isDone ? <CheckCircle2 className="w-3 h-3" /> : n}
               </div>
@@ -316,9 +316,9 @@ export function ConfirmDetailsDialog({
             </div>
             <DialogDescription className="text-xs text-muted-foreground mt-0.5">
               {isReadOnly
-                ? 'Analysis confirmed — these details are locked and read-only.'
+                ? 'Analysis confirmed. These details are locked and read-only.'
                 : step === 1
-                  ? 'Verify the elements the system detected — adjust any that are incorrect before continuing.'
+                  ? 'Verify the elements the system detected. Adjust any that are incorrect before continuing.'
                   : 'Select the channel and purpose for this creative.'}
             </DialogDescription>
           </DialogHeader>
@@ -334,9 +334,9 @@ export function ConfirmDetailsDialog({
                 <div className="flex items-center justify-between px-4 border-b bg-white flex-shrink-0" style={{ height: 44 }}>
                   <p className="text-xs font-medium text-foreground">
                     {isReadOnly
-                      ? 'Confirmed elements — read-only'
+                      ? 'Confirmed elements (read-only)'
                       : drawingCategory
-                        ? <span className="text-emerald-600">Click and drag on the image to draw a {drawingCategory} element</span>
+                        ? <span className="text-foreground">Click and drag on the image to draw a {drawingCategory} element</span>
                         : 'Click a box to select · Drag corners to resize'}
                   </p>
                   {drawingCategory ? (
@@ -383,7 +383,7 @@ export function ConfirmDetailsDialog({
                           >
                             {/* Index label */}
                             <span
-                              className="absolute -top-5 left-0 text-[9px] font-semibold px-1.5 py-0.5 rounded-sm pointer-events-none select-none"
+                              className="absolute -top-5 left-0 text-label font-semibold px-1.5 py-0.5 rounded-sm pointer-events-none select-none"
                               style={{ background: BOX_COLOR, color: '#fff', whiteSpace: 'nowrap' }}
                             >
                               {el.label}
@@ -454,15 +454,15 @@ export function ConfirmDetailsDialog({
 
                       {/* Category header */}
                       <div className="flex items-center justify-between px-4 py-2 bg-muted/20 sticky top-0 z-10">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        <span className="text-label font-semibold uppercase tracking-wider text-muted-foreground">
                           {category}
                         </span>
                         {/* Add element button per category */}
                         {!isReadOnly && (
                           <button
                             onClick={() => setDrawingCategory(category)}
-                            className={`flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded transition-colors ${drawingCategory === category
-                              ? 'bg-emerald-100 text-emerald-700'
+                            className={`flex items-center gap-1 text-label px-1.5 py-0.5 rounded transition-colors ${drawingCategory === category
+                              ? 'bg-primary text-primary-foreground'
                               : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                               }`}
                           >
@@ -474,7 +474,7 @@ export function ConfirmDetailsDialog({
 
                       {/* Empty state */}
                       {items.length === 0 && (
-                        <p className="text-[11px] text-muted-foreground/50 px-4 py-2.5 italic">
+                        <p className="text-label text-muted-foreground/50 px-4 py-2.5 italic">
                           None detected
                         </p>
                       )}
@@ -489,7 +489,7 @@ export function ConfirmDetailsDialog({
                           <div
                             key={el.id}
                             ref={node => { listRefs.current[el.id] = node }}
-                            className={`border-t transition-colors ${isActive ? 'bg-emerald-50/60' : 'hover:bg-muted/20'}`}
+                            className={`border-t transition-colors ${isActive ? 'bg-muted' : 'hover:bg-muted/20'}`}
                           >
                             {/* Element row — click selects */}
                             <div
@@ -519,7 +519,7 @@ export function ConfirmDetailsDialog({
                             {descs && el.descriptors.length > 0 && !isEditing && (
                               <div className="flex flex-wrap gap-1 px-4 pb-2">
                                 {el.descriptors.map(d => (
-                                  <span key={d} className="text-[9px] bg-muted px-1.5 py-0.5 rounded-full text-muted-foreground leading-none">
+                                  <span key={d} className="text-label bg-muted px-1.5 py-0.5 rounded-full text-muted-foreground leading-none">
                                     {d}
                                   </span>
                                 ))}
@@ -531,7 +531,7 @@ export function ConfirmDetailsDialog({
                               <div className="mx-3 mb-3 rounded-lg border bg-white p-3 space-y-3 shadow-sm">
                                 {/* Label edit */}
                                 <div className="space-y-1">
-                                  <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Label</p>
+                                  <p className="text-label font-semibold uppercase tracking-wider text-muted-foreground">Label</p>
                                   <textarea
                                     value={editLabel}
                                     onChange={e => setEditLabel(e.target.value)}
@@ -544,8 +544,8 @@ export function ConfirmDetailsDialog({
                                 {descs && (
                                   <div className="space-y-1">
                                     <div className="flex items-center justify-between">
-                                      <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Content attributes</p>
-                                      <p className="text-[9px] text-muted-foreground/60">Select all that apply</p>
+                                      <p className="text-label font-semibold uppercase tracking-wider text-muted-foreground">Content attributes</p>
+                                      <p className="text-label text-muted-foreground/60">Select all that apply</p>
                                     </div>
                                     <div className="space-y-1.5">
                                       {descs.map(d => (
@@ -556,7 +556,7 @@ export function ConfirmDetailsDialog({
                                             onChange={() => toggleDescriptor(el.id, d)}
                                             className="w-3 h-3 rounded accent-emerald-500 flex-shrink-0"
                                           />
-                                          <span className="text-[11px] leading-tight">{d}</span>
+                                          <span className="text-label leading-tight">{d}</span>
                                         </label>
                                       ))}
                                     </div>
@@ -579,7 +579,7 @@ export function ConfirmDetailsDialog({
                 {/* Step 1 footer */}
                 <div className="px-3 py-3 border-t flex items-center gap-2 flex-shrink-0">
                   {isReadOnly && (
-                    <div className="flex items-center gap-1.5 text-xs text-green-600">
+                    <div className="flex items-center gap-1.5 text-xs text-good-ink">
                       <CheckCircle2 className="w-3.5 h-3.5 flex-shrink-0" />
                       <span>Analysis confirmed</span>
                     </div>
@@ -616,7 +616,7 @@ export function ConfirmDetailsDialog({
                   <div className="space-y-1">
                     <p className="text-sm font-medium">Channel & Purpose</p>
                     <p className="text-xs text-muted-foreground leading-relaxed max-w-[240px]">
-                      Channel and purpose selection with add/remove options — follow Andrej's implementation.
+                      Channel and purpose selection with add/remove options. Follow Andrej's implementation.
                     </p>
                   </div>
                 </div>
@@ -633,7 +633,7 @@ export function ConfirmDetailsDialog({
                   {isReadOnly ? 'Key elements' : 'Back to elements'}
                 </Button>
                 {isReadOnly && (
-                  <div className="flex items-center gap-1.5 text-xs text-green-600">
+                  <div className="flex items-center gap-1.5 text-xs text-good-ink">
                     <CheckCircle2 className="w-3.5 h-3.5 flex-shrink-0" />
                     <span>Analysis confirmed</span>
                   </div>

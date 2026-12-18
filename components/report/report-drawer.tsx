@@ -1,4 +1,5 @@
 'use client'
+import { OptmlMark } from '@/components/brand/optml-mark'
 
 import { useEffect, useRef, useState, useCallback } from 'react'
 import {
@@ -212,13 +213,8 @@ export function ReportDrawer({ report, isOpen, onClose, analysisStatus, creative
         {/* ── Drawer top bar ── */}
         <div className="flex items-center gap-3 px-5 py-3 border-b flex-shrink-0 bg-muted/30">
           {/* Left — logo + title + analysis status */}
-          <div className="w-5 h-5 rounded bg-neutral-900 flex items-center justify-center flex-shrink-0">
-            <svg viewBox="0 0 16 16" fill="none" className="w-3 h-3">
-              <rect x="1" y="1" width="6" height="6" rx="1.5" fill="white" />
-              <rect x="9" y="1" width="6" height="6" rx="1.5" fill="white" opacity="0.5" />
-              <rect x="1" y="9" width="6" height="6" rx="1.5" fill="white" opacity="0.5" />
-              <rect x="9" y="9" width="6" height="6" rx="1.5" fill="white" opacity="0.25" />
-            </svg>
+          <div className="w-5 h-5 rounded-[23.4%] bg-primary text-primary-foreground flex items-center justify-center flex-shrink-0">
+            <OptmlMark className="size-3" />
           </div>
           <span className="text-xs font-medium text-muted-foreground">Optml Report</span>
 
@@ -228,14 +224,14 @@ export function ReportDrawer({ report, isOpen, onClose, analysisStatus, creative
             <Button
               size="sm"
               onClick={onConfirmDetails}
-              className="h-7 gap-1.5 text-xs bg-amber-500 hover:bg-amber-600 text-white border-0"
+              className="h-7 gap-1.5 text-xs bg-primary hover:bg-primary/90 text-primary-foreground border-0"
             >
               <Lock className="w-3 h-3" />
-              Analysis pending — confirm details
+              Analysis pending: confirm details
             </Button>
           ) : (
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1.5 text-[11px] text-green-600 font-medium">
+              <div className="flex items-center gap-1.5 text-label text-good-ink font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Analysis complete
               </div>
@@ -349,7 +345,7 @@ export function ReportDrawer({ report, isOpen, onClose, analysisStatus, creative
               <div className="flex items-center gap-3 flex-wrap">
                 <div className="flex items-center gap-1.5 text-muted-foreground">
                   <Clock className="w-3 h-3" />
-                  <span className="text-[11px]">{report ? formatTimestamp(report.createdAt) : '—'}</span>
+                  <span className="text-label">{report ? formatTimestamp(report.createdAt) : ''}</span>
                 </div>
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <Tag className="w-3 h-3 text-muted-foreground flex-shrink-0" />
@@ -357,7 +353,7 @@ export function ReportDrawer({ report, isOpen, onClose, analysisStatus, creative
                     <Badge
                       key={tag}
                       variant="secondary"
-                      className="text-[11px] px-2 py-0 h-5 gap-1 font-normal cursor-pointer hover:bg-destructive/10 hover:text-destructive transition-colors"
+                      className="text-label px-2 py-0 h-5 gap-1 font-normal cursor-pointer hover:bg-destructive/10 hover:text-destructive transition-colors"
                       onClick={() => removeTag(tag)}
                     >
                       {tag}
@@ -375,12 +371,12 @@ export function ReportDrawer({ report, isOpen, onClose, analysisStatus, creative
                         if (e.key === 'Escape') { setIsAddingTag(false); setTagInput('') }
                       }}
                       placeholder="Tag name…"
-                      className="h-5 text-[11px] px-2 w-24 rounded-full"
+                      className="h-5 text-label px-2 w-24 rounded-full"
                     />
                   ) : (
                     <button
                       onClick={() => setIsAddingTag(true)}
-                      className="flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors px-1.5 py-0.5 rounded-full hover:bg-muted"
+                      className="flex items-center gap-1 text-label text-muted-foreground hover:text-foreground transition-colors px-1.5 py-0.5 rounded-full hover:bg-muted"
                     >
                       <Plus className="w-3 h-3" />
                       Add tag
@@ -436,7 +432,7 @@ export function ReportDrawer({ report, isOpen, onClose, analysisStatus, creative
                 />
               )}
               {report && report.status !== 'error' && activeTab === 'heatmap' && (
-                <HeatmapTab data={getMockData(report)} report={report} analysisStatus={analysisStatus} creativeDetails={creativeDetails} />
+                <HeatmapTab data={getMockData(report)} report={report} analysisStatus={analysisStatus} />
               )}
               {report && report.status !== 'error' && activeTab === 'contexts' && (
                 <ContextsTab

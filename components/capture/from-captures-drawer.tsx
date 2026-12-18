@@ -72,7 +72,7 @@ export function FromCapturesDrawer({
                 <div className="flex items-center justify-between px-4 py-3 border-b flex-shrink-0">
                     <div>
                         <p className="text-sm font-semibold">From captures</p>
-                        <p className="text-[11px] text-muted-foreground mt-0.5">Select a previous capture to re-run analysis</p>
+                        <p className="text-label text-muted-foreground mt-0.5">Select a previous capture to re-run analysis</p>
                     </div>
                     <button onClick={onClose} className="w-7 h-7 flex items-center justify-center rounded-md hover:bg-muted transition-colors flex-shrink-0">
                         <X className="w-4 h-4 text-muted-foreground" />
@@ -96,7 +96,7 @@ export function FromCapturesDrawer({
                                         key={capture.id}
                                         onClick={() => setSelected(capture.id)}
                                         className={`w-full flex items-center gap-3 p-2.5 rounded-xl border text-left transition-all ${isSelected
-                                                ? 'border-emerald-400 bg-emerald-50 ring-1 ring-emerald-400'
+                                                ? 'border-primary bg-muted ring-1 ring-primary'
                                                 : 'border-border hover:bg-muted/40'
                                             }`}
                                     >
@@ -115,14 +115,14 @@ export function FromCapturesDrawer({
                                         {/* Info */}
                                         <div className="flex-1 min-w-0">
                                             <p className="text-xs font-medium truncate">{capture.label ?? METHOD_LABELS[capture.method] ?? 'Capture'}</p>
-                                            <div className="flex items-center gap-1 text-[10px] text-muted-foreground mt-0.5">
+                                            <div className="flex items-center gap-1 text-label text-muted-foreground mt-0.5">
                                                 <Clock className="w-2.5 h-2.5" />
                                                 {formatDate(capture.createdAt)}
                                             </div>
                                         </div>
 
                                         {/* Selected indicator */}
-                                        {isSelected && <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />}
+                                        {isSelected && <CheckCircle2 className="w-4 h-4 text-foreground flex-shrink-0" />}
                                     </button>
                                 )
                             })}

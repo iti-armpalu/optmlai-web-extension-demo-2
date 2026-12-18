@@ -287,7 +287,7 @@ export function AreaSelector({ onCapture, onCancel }: AreaSelectorProps) {
           >
             {/* Dimensions badge */}
             <div
-              className="absolute -top-7 left-0 text-white text-[11px] font-medium px-2 py-0.5 rounded-md pointer-events-none"
+              className="absolute -top-7 left-0 text-white text-label font-medium px-2 py-0.5 rounded-md pointer-events-none"
               style={{ background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(8px)', letterSpacing: '0.01em' }}
             >
               {Math.round(rect.width)} × {Math.round(rect.height)}
@@ -350,7 +350,7 @@ export function AreaSelector({ onCapture, onCancel }: AreaSelectorProps) {
           >
             <X className="w-3.5 h-3.5" />
           </Button>
-          <span className="text-[10px] text-neutral-400 font-mono px-1 pointer-events-none">
+          <span className="text-label text-neutral-400 font-mono px-1 pointer-events-none">
             Enter ↵
           </span>
         </div>
@@ -370,8 +370,8 @@ export function AreaSelector({ onCapture, onCancel }: AreaSelectorProps) {
       {phase === 'error' && (
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="bg-neutral-900 text-white rounded-2xl p-6 shadow-xl max-w-sm w-full mx-4 space-y-4 text-center">
-            <div className="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center mx-auto">
-              <AlertCircle className="w-5 h-5 text-red-400" />
+            <div className="w-10 h-10 rounded-full bg-bad/20 flex items-center justify-center mx-auto">
+              <AlertCircle className="w-5 h-5 text-bad" />
             </div>
             <div className="space-y-1">
               <p className="text-sm font-semibold">Capture failed</p>

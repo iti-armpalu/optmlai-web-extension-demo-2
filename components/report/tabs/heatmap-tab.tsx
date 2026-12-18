@@ -53,9 +53,9 @@ function HeatmapOverlaySvg() {
 
 const INTENSITY_SCALE = [
   { label: 'Very high', sub: '>80%' },
-  { label: 'High', sub: '60–80%' },
-  { label: 'Medium', sub: '40–60%' },
-  { label: 'Low', sub: '20–40%' },
+  { label: 'High', sub: '60 to 80%' },
+  { label: 'Medium', sub: '40 to 60%' },
+  { label: 'Low', sub: '20 to 40%' },
   { label: 'Very low', sub: '<20%' },
 ]
 
@@ -67,7 +67,7 @@ export function HeatmapTab({ data, report, analysisStatus }: HeatmapTabProps) {
 
       {/* ── Key insight ── */}
       <div className="rounded-xl border bg-muted/40 px-4 py-3">
-        <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground mb-1">
+        <p className="text-label font-medium uppercase tracking-wider text-muted-foreground mb-1">
           Key insight
         </p>
         <p className="text-sm leading-relaxed text-foreground">{data.heatmapInsight}</p>
@@ -79,7 +79,7 @@ export function HeatmapTab({ data, report, analysisStatus }: HeatmapTabProps) {
           <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
             Attention overlay
           </h3>
-          <span className="text-[11px] text-muted-foreground">Drag to compare</span>
+          <span className="text-label text-muted-foreground">Drag to compare</span>
         </div>
 
         {hasImage ? (
@@ -125,15 +125,15 @@ export function HeatmapTab({ data, report, analysisStatus }: HeatmapTabProps) {
           <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
             Intensity scale
           </h3>
-          <p className="text-[11px] text-muted-foreground/70 mt-0.5">
+          <p className="text-label text-muted-foreground/70 mt-0.5">
             Based on predicted likelihood of fixation.
           </p>
         </div>
         <div className="flex justify-between px-0.5">
           {INTENSITY_SCALE.map(({ label, sub }) => (
             <div key={label} className="flex flex-col items-center gap-0.5" style={{ width: '20%' }}>
-              <p className="text-[10px] font-medium text-center">{label}</p>
-              <p className="text-[9px] text-muted-foreground text-center">{sub}</p>
+              <p className="text-label font-medium text-center">{label}</p>
+              <p className="text-label text-muted-foreground text-center">{sub}</p>
             </div>
           ))}
         </div>
