@@ -22,14 +22,14 @@ interface OverviewTabProps {
 
 const SCORE_LEVELS = {
     visual: {
-        high: { label: 'High', color: 'text-green-600', subtext: 'Creative can stop attention. Problems here are placement-driven, not structural.' },
-        medium: { label: 'Medium', color: 'text-amber-600', subtext: 'Attention capture is inconsistent. Some contexts will lose this creative in the noise.' },
-        low: { label: 'Low', color: 'text-red-500', subtext: 'Creative is not stopping attention. Fix structure before optimising placement.' },
+        high: { label: 'High', color: 'text-good-ink', subtext: 'Creative can stop attention. Problems here are placement-driven, not structural.' },
+        medium: { label: 'Medium', color: 'text-warn-ink', subtext: 'Attention capture is inconsistent. Some contexts will lose this creative in the noise.' },
+        low: { label: 'Low', color: 'text-bad', subtext: 'Creative is not stopping attention. Fix structure before optimising placement.' },
     },
     cognitive: {
-        high: { label: 'High', color: 'text-green-600', subtext: 'Message is clear and fast to process. Cognitive load is not your problem.' },
-        medium: { label: 'Medium', color: 'text-amber-600', subtext: 'Message requires effort to process. You are losing fast-scroll audiences.' },
-        low: { label: 'Low', color: 'text-red-500', subtext: 'Message is unclear or overloaded. Fix clarity before worrying about placement.' },
+        high: { label: 'High', color: 'text-good-ink', subtext: 'Message is clear and fast to process. Cognitive load is not your problem.' },
+        medium: { label: 'Medium', color: 'text-warn-ink', subtext: 'Message requires effort to process. You are losing fast-scroll audiences.' },
+        low: { label: 'Low', color: 'text-bad', subtext: 'Message is unclear or overloaded. Fix clarity before worrying about placement.' },
     },
 }
 
@@ -50,7 +50,7 @@ function ScoreCard({ score, label, type }: { score: number; label: string; type:
     return (
         <div className="flex-1 px-5 py-4 rounded-xl border bg-background space-y-1.5">
             <div className="flex items-center gap-1.5">
-                <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">{label}</p>
+                <p className="text-label font-medium text-muted-foreground uppercase tracking-wider">{label}</p>
                 <TooltipProvider delayDuration={200}>
                     <Tooltip>
                         <TooltipTrigger asChild>
@@ -71,15 +71,15 @@ function ScoreCard({ score, label, type }: { score: number; label: string; type:
 }
 
 const SEVERITY_STYLES = {
-    high: 'bg-red-100 text-red-700',
-    medium: 'bg-amber-100 text-amber-700',
-    low: 'bg-blue-100 text-blue-700',
+    high: 'bg-bad-bg text-bad-ink',
+    medium: 'bg-warn-bg text-warn-ink',
+    low: 'bg-muted text-foreground',
 }
 
 const FIX_SEVERITY_STYLES = {
-    high: { base: 'bg-red-50 border-red-100 text-red-900', active: 'bg-red-100 border-red-400 text-red-900', detail: 'text-red-800/70 border-red-200/60' },
-    medium: { base: 'bg-amber-50 border-amber-100 text-amber-900', active: 'bg-amber-100 border-amber-400 text-amber-900', detail: 'text-amber-800/70 border-amber-200/60' },
-    low: { base: 'bg-blue-50 border-blue-100 text-blue-900', active: 'bg-blue-100 border-blue-400 text-blue-900', detail: 'text-blue-800/70 border-blue-200/60' },
+    high: { base: 'bg-bad-bg border-bad/20 text-bad-ink', active: 'bg-bad-bg border-bad text-bad-ink', detail: 'text-bad-ink/70 border-bad/60' },
+    medium: { base: 'bg-warn-bg border-warn/20 text-warn-ink', active: 'bg-warn-bg border-warn text-warn-ink', detail: 'text-warn-ink/70 border-warn/60' },
+    low: { base: 'bg-muted border-border text-foreground', active: 'bg-muted border-foreground/40 text-foreground', detail: 'text-foreground/70 border-border/60' },
 }
 
 function FixCard({ fix, isActive, onClick }: { fix: Fix; isActive: boolean; onClick: () => void }) {
@@ -93,15 +93,15 @@ function FixCard({ fix, isActive, onClick }: { fix: Fix; isActive: boolean; onCl
                 <div className="flex items-center gap-2 mb-1">
                     <p className="font-medium flex-1">{fix.label}</p>
                     {fix.severity && (
-                        <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-full capitalize flex-shrink-0 ${SEVERITY_STYLES[fix.severity] ?? ''}`}>
+                        <span className={`text-label font-semibold px-1.5 py-0.5 rounded-full capitalize flex-shrink-0 ${SEVERITY_STYLES[fix.severity] ?? ''}`}>
                             {fix.severity}
                         </span>
                     )}
                 </div>
-                <p className={`leading-relaxed text-[11px] opacity-80`}>{fix.summary}</p>
+                <p className={`leading-relaxed text-label opacity-80`}>{fix.summary}</p>
             </div>
             {isActive && (
-                <div className={`px-3 pb-3 text-[11px] leading-relaxed border-t pt-2.5 opacity-70 ${styles.detail}`}>
+                <div className={`px-3 pb-3 text-label leading-relaxed border-t pt-2.5 opacity-70 ${styles.detail}`}>
                     {fix.description}
                 </div>
             )}
@@ -132,8 +132,8 @@ export function OverviewTab({ data, report, analysisStatus, onGoToContexts, onCo
                             <div className="absolute inset-0 rounded-xl overflow-hidden">
                                 <div className="absolute inset-0 backdrop-blur-md bg-background/70 flex flex-col items-center justify-center gap-2 p-3 text-center">
                                     <Lock className="w-4 h-4 text-muted-foreground" />
-                                    <p className="text-[11px] text-muted-foreground leading-snug">Confirm creative details to unlock</p>
-                                    <button onClick={onConfirmDetails} className="text-[11px] font-medium underline underline-offset-2 text-foreground">
+                                    <p className="text-label text-muted-foreground leading-snug">Confirm creative details to unlock</p>
+                                    <button onClick={onConfirmDetails} className="text-label font-medium underline underline-offset-2 text-foreground">
                                         Confirm details
                                     </button>
                                 </div>
@@ -150,12 +150,12 @@ export function OverviewTab({ data, report, analysisStatus, onGoToContexts, onCo
                         <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                             Creative fixes
                         </h3>
-                        <p className="text-[11px] text-muted-foreground/60 mt-0.5">
+                        <p className="text-label text-muted-foreground/60 mt-0.5">
                             Structural issues that affect performance everywhere, regardless of placement.
                         </p>
                     </div>
                     {data.fixes.length > 0 && (
-                        <span className="text-[11px] text-muted-foreground flex-shrink-0">{data.fixes.length} fixes</span>
+                        <span className="text-label text-muted-foreground flex-shrink-0">{data.fixes.length} fixes</span>
                     )}
                 </div>
 
@@ -175,9 +175,9 @@ export function OverviewTab({ data, report, analysisStatus, onGoToContexts, onCo
 
                 {/* Empty state */}
                 {data.fixes.length === 0 ? (
-                    <div className="flex items-center gap-2.5 px-4 py-3 rounded-lg border border-green-100 bg-green-50">
-                        <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0" />
-                        <p className="text-xs text-green-700">No structural issues detected — this creative is structurally sound.</p>
+                    <div className="flex items-center gap-2.5 px-4 py-3 rounded-lg border border-good/20 bg-good-bg">
+                        <CheckCircle2 className="w-4 h-4 text-good flex-shrink-0" />
+                        <p className="text-xs text-good-ink">No structural issues detected — this creative is structurally sound.</p>
                     </div>
                 ) : (
                     <div className="grid grid-cols-2 gap-4 items-start">
@@ -201,7 +201,7 @@ export function OverviewTab({ data, report, analysisStatus, onGoToContexts, onCo
                                     <img src={report.thumbnailUrl} alt="Creative" className="w-full h-auto block" />
                                     {activeFixData?.boundingBox && (
                                         <div
-                                            className="absolute border-2 border-amber-400 bg-amber-400/10 rounded-sm transition-all duration-200"
+                                            className="absolute border-2 border-zinc-900 bg-zinc-900/10 ring-1 ring-white/80 rounded-sm transition-all duration-200"
                                             style={{
                                                 left: `${activeFixData.boundingBox.x}%`,
                                                 top: `${activeFixData.boundingBox.y}%`,
@@ -209,14 +209,14 @@ export function OverviewTab({ data, report, analysisStatus, onGoToContexts, onCo
                                                 height: `${activeFixData.boundingBox.h}%`,
                                             }}
                                         >
-                                            <div className="absolute -top-1 -left-1 w-2 h-2 bg-amber-400 rounded-full" />
-                                            <div className="absolute -top-1 -right-1 w-2 h-2 bg-amber-400 rounded-full" />
-                                            <div className="absolute -bottom-1 -left-1 w-2 h-2 bg-amber-400 rounded-full" />
-                                            <div className="absolute -bottom-1 -right-1 w-2 h-2 bg-amber-400 rounded-full" />
+                                            <div className="absolute -top-1 -left-1 w-2 h-2 bg-zinc-900 ring-1 ring-white rounded-full" />
+                                            <div className="absolute -top-1 -right-1 w-2 h-2 bg-zinc-900 ring-1 ring-white rounded-full" />
+                                            <div className="absolute -bottom-1 -left-1 w-2 h-2 bg-zinc-900 ring-1 ring-white rounded-full" />
+                                            <div className="absolute -bottom-1 -right-1 w-2 h-2 bg-zinc-900 ring-1 ring-white rounded-full" />
                                         </div>
                                     )}
                                 </div>
-                                <p className="text-[11px] text-muted-foreground">
+                                <p className="text-label text-muted-foreground">
                                     {activeFixData?.boundingBox ? 'Showing affected area' : 'Click a fix to highlight it'}
                                 </p>
                             </div>
@@ -231,7 +231,7 @@ export function OverviewTab({ data, report, analysisStatus, onGoToContexts, onCo
                     <div className="rounded-xl border bg-muted/30 p-4 flex items-center gap-4">
                         <div className="flex-1 space-y-1">
                             <div className="flex items-center gap-2">
-                                <CheckCircle2 className="w-4 h-4 text-green-500" />
+                                <CheckCircle2 className="w-4 h-4 text-good" />
                                 <p className="text-sm font-semibold">
                                     {readyCount} of {data.contexts.length} contexts ready to run
                                 </p>

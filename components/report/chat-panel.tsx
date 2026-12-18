@@ -241,9 +241,9 @@
 
 //             {/* ── Scope notice (pending only) ── */}
 //             {isPending && (
-//                 <div className="flex items-start gap-2 px-4 py-2.5 bg-amber-50 border-b border-amber-100 flex-shrink-0">
-//                     <Info className="w-3.5 h-3.5 text-amber-500 flex-shrink-0 mt-0.5" />
-//                     <p className="text-[11px] text-amber-700 leading-snug">
+//                 <div className="flex items-start gap-2 px-4 py-2.5 bg-warn-bg border-b border-warn/20 flex-shrink-0">
+//                     <Info className="w-3.5 h-3.5 text-warn-ink flex-shrink-0 mt-0.5" />
+//                     <p className="text-label text-warn-ink leading-snug">
 //                         Chat is scoped to extracted metadata only. Confirm creative details to unlock full report chat.
 //                     </p>
 //                 </div>
@@ -277,7 +277,7 @@
 //                                     key={s}
 //                                     onClick={() => sendMessage(s)}
 //                                     disabled={isLimitReached}
-//                                     className="text-[11px] text-left px-3 py-2.5 rounded-lg border border-border bg-background hover:bg-muted hover:border-foreground/20 transition-colors text-foreground font-medium shadow-sm disabled:opacity-40 disabled:cursor-not-allowed"
+//                                     className="text-label text-left px-3 py-2.5 rounded-lg border border-border bg-background hover:bg-muted hover:border-foreground/20 transition-colors text-foreground font-medium shadow-sm disabled:opacity-40 disabled:cursor-not-allowed"
 //                                 >
 //                                     {s}
 //                                 </button>
@@ -294,7 +294,7 @@
 //                                 return (
 //                                     <div key={msg.id} className="flex items-center gap-3 py-1">
 //                                         <div className="flex-1 h-px bg-border" />
-//                                         <p className="text-[10px] text-muted-foreground whitespace-nowrap">{msg.content}</p>
+//                                         <p className="text-label text-muted-foreground whitespace-nowrap">{msg.content}</p>
 //                                         <div className="flex-1 h-px bg-border" />
 //                                     </div>
 //                                 )
@@ -330,7 +330,7 @@
 //                                                         ),
 //                                                         strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
 //                                                         em: ({ children }) => <em className="italic opacity-80">{children}</em>,
-//                                                         code: ({ children }) => <code className="font-mono text-[10px] bg-black/10 px-1 py-0.5 rounded">{children}</code>,
+//                                                         code: ({ children }) => <code className="font-mono text-label bg-black/10 px-1 py-0.5 rounded">{children}</code>,
 //                                                         blockquote: ({ children }) => <blockquote className="border-l-2 border-current/20 pl-3 opacity-70 italic">{children}</blockquote>,
 //                                                         hr: () => <hr className="border-current/10 my-2" />,
 //                                                     }}
@@ -384,11 +384,11 @@
 
 //                 {/* Message limit — text only */}
 //                 {isLimitReached ? (
-//                     <p className="text-[11px] text-red-400 px-1">Message limit reached — {MAX_MESSAGES} messages included per report.</p>
+//                     <p className="text-label text-bad px-1">Message limit reached — {MAX_MESSAGES} messages included per report.</p>
 //                 ) : isNearLimit ? (
-//                     <p className="text-[11px] text-amber-500 px-1">{remaining} message{remaining !== 1 ? 's' : ''} remaining.</p>
+//                     <p className="text-label text-warn-ink px-1">{remaining} message{remaining !== 1 ? 's' : ''} remaining.</p>
 //                 ) : userMessageCount > 0 ? (
-//                     <p className="text-[11px] text-muted-foreground/40 px-1 tabular-nums">{userMessageCount}/{MAX_MESSAGES} messages used</p>
+//                     <p className="text-label text-muted-foreground/40 px-1 tabular-nums">{userMessageCount}/{MAX_MESSAGES} messages used</p>
 //                 ) : null}
 //             </div>
 //         </div>
@@ -398,6 +398,7 @@
 
 'use client'
 
+import { OptmlMark } from '@/components/brand/optml-mark'
 import { useState, useRef, useEffect } from 'react'
 import { Send, Info } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
@@ -639,9 +640,9 @@ export function ChatPanel({ report, analysisStatus, creativeDetails, reportData 
 
             {/* ── Scope notice (pending only) ── */}
             {isPending && (
-                <div className="flex items-start gap-2 px-4 py-2.5 bg-amber-50 border-b border-amber-100 flex-shrink-0">
-                    <Info className="w-3.5 h-3.5 text-amber-500 flex-shrink-0 mt-0.5" />
-                    <p className="text-[11px] text-amber-700 leading-snug">
+                <div className="flex items-start gap-2 px-4 py-2.5 bg-warn-bg border-b border-warn/20 flex-shrink-0">
+                    <Info className="w-3.5 h-3.5 text-warn-ink flex-shrink-0 mt-0.5" />
+                    <p className="text-label text-warn-ink leading-snug">
                         Chat is scoped to extracted metadata only. Confirm creative details to unlock full report chat.
                     </p>
                 </div>
@@ -656,18 +657,13 @@ export function ChatPanel({ report, analysisStatus, creativeDetails, reportData 
                         {messages.filter(m => m.isSystem).map(msg => (
                             <div key={msg.id} className="flex items-center gap-3 py-3 flex-shrink-0">
                                 <div className="flex-1 h-px bg-border" />
-                                <p className="text-[10px] text-muted-foreground whitespace-nowrap">{msg.content}</p>
+                                <p className="text-label text-muted-foreground whitespace-nowrap">{msg.content}</p>
                                 <div className="flex-1 h-px bg-border" />
                             </div>
                         ))}
                         <div className="flex flex-col items-center justify-center flex-1 gap-4 text-center">
-                            <div className="w-10 h-10 rounded-xl bg-neutral-900 flex items-center justify-center">
-                                <svg viewBox="0 0 16 16" fill="none" className="w-6 h-6">
-                                    <rect x="1" y="1" width="6" height="6" rx="1.5" fill="white" />
-                                    <rect x="9" y="1" width="6" height="6" rx="1.5" fill="white" opacity="0.5" />
-                                    <rect x="1" y="9" width="6" height="6" rx="1.5" fill="white" opacity="0.5" />
-                                    <rect x="9" y="9" width="6" height="6" rx="1.5" fill="white" opacity="0.25" />
-                                </svg>
+                            <div className="w-10 h-10 rounded-[23.4%] bg-primary text-primary-foreground flex items-center justify-center">
+                                <OptmlMark className="size-[22px]" />
                             </div>
                             <div className="space-y-1">
                                 <p className="text-sm font-medium">Ask Optml</p>
@@ -683,7 +679,7 @@ export function ChatPanel({ report, analysisStatus, creativeDetails, reportData 
                                         key={s}
                                         onClick={() => sendMessage(s)}
                                         disabled={isLimitReached}
-                                        className="text-[11px] text-left px-3 py-2.5 rounded-lg border border-border bg-background hover:bg-muted hover:border-foreground/20 transition-colors text-foreground font-medium shadow-sm disabled:opacity-40 disabled:cursor-not-allowed"
+                                        className="text-label text-left px-3 py-2.5 rounded-lg border border-border bg-background hover:bg-muted hover:border-foreground/20 transition-colors text-foreground font-medium shadow-sm disabled:opacity-40 disabled:cursor-not-allowed"
                                     >
                                         {s}
                                     </button>
@@ -701,7 +697,7 @@ export function ChatPanel({ report, analysisStatus, creativeDetails, reportData 
                                 return (
                                     <div key={msg.id} className="flex items-center gap-3 py-1">
                                         <div className="flex-1 h-px bg-border" />
-                                        <p className="text-[10px] text-muted-foreground whitespace-nowrap">{msg.content}</p>
+                                        <p className="text-label text-muted-foreground whitespace-nowrap">{msg.content}</p>
                                         <div className="flex-1 h-px bg-border" />
                                     </div>
                                 )
@@ -737,7 +733,7 @@ export function ChatPanel({ report, analysisStatus, creativeDetails, reportData 
                                                         ),
                                                         strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
                                                         em: ({ children }) => <em className="italic opacity-80">{children}</em>,
-                                                        code: ({ children }) => <code className="font-mono text-[10px] bg-black/10 px-1 py-0.5 rounded">{children}</code>,
+                                                        code: ({ children }) => <code className="font-mono text-label bg-black/10 px-1 py-0.5 rounded">{children}</code>,
                                                         blockquote: ({ children }) => <blockquote className="border-l-2 border-current/20 pl-3 opacity-70 italic">{children}</blockquote>,
                                                         hr: () => <hr className="border-current/10 my-2" />,
                                                     }}
@@ -791,11 +787,11 @@ export function ChatPanel({ report, analysisStatus, creativeDetails, reportData 
 
                 {/* Message limit — text only */}
                 {isLimitReached ? (
-                    <p className="text-[11px] text-red-400 px-1">Message limit reached — {MAX_MESSAGES} messages included per report.</p>
+                    <p className="text-label text-bad px-1">Message limit reached — {MAX_MESSAGES} messages included per report.</p>
                 ) : isNearLimit ? (
-                    <p className="text-[11px] text-amber-500 px-1">{remaining} message{remaining !== 1 ? 's' : ''} remaining.</p>
+                    <p className="text-label text-warn-ink px-1">{remaining} message{remaining !== 1 ? 's' : ''} remaining.</p>
                 ) : userMessageCount > 0 ? (
-                    <p className="text-[11px] text-muted-foreground/40 px-1 tabular-nums">{userMessageCount}/{MAX_MESSAGES} messages used</p>
+                    <p className="text-label text-muted-foreground/40 px-1 tabular-nums">{userMessageCount}/{MAX_MESSAGES} messages used</p>
                 ) : null}
             </div>
         </div>

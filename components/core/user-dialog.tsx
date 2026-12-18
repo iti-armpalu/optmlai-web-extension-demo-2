@@ -78,12 +78,12 @@ export function UserDialog({
                             {user.avatar
                                 // eslint-disable-next-line @next/next/no-img-element
                                 ? <img src={user.avatar} alt={user.name} className="w-full h-full rounded-full object-cover" />
-                                : <span className="text-white text-[10px] font-semibold">{user.initials}</span>
+                                : <span className="text-white text-label font-semibold">{user.initials}</span>
                             }
                         </div>
                         <div>
                             <p className="text-xs font-semibold leading-tight">{user.name}</p>
-                            <p className="text-[10px] text-muted-foreground leading-tight">{user.email}</p>
+                            <p className="text-label text-muted-foreground leading-tight">{user.email}</p>
                         </div>
                     </div>
                     <Button variant="ghost" size="icon" className="w-6 h-6" onClick={onClose}>

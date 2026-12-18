@@ -17,38 +17,38 @@ const STATUS_CONFIG = {
     'run-it': {
         label: 'Run it',
         description: 'This creative is ready to deploy in this environment without changes.',
-        color: 'text-green-600',
-        bg: 'bg-green-50',
-        border: 'border-green-100',
-        badge: 'bg-green-100 text-green-700',
-        dot: 'bg-green-500',
+        color: 'text-good-ink',
+        bg: 'bg-good-bg',
+        border: 'border-good/20',
+        badge: 'bg-good-bg text-good-ink',
+        dot: 'bg-good',
     },
     'fix-first': {
         label: 'Fix first',
         description: 'Specific issues need resolving before this context will perform well.',
-        color: 'text-amber-600',
-        bg: 'bg-amber-50',
-        border: 'border-amber-100',
-        badge: 'bg-amber-100 text-amber-700',
-        dot: 'bg-amber-500',
+        color: 'text-warn-ink',
+        bg: 'bg-warn-bg',
+        border: 'border-warn/20',
+        badge: 'bg-warn-bg text-warn-ink',
+        dot: 'bg-warn',
     },
     'wrong-context': {
         label: 'Wrong context',
         description: 'This format or environment is fundamentally mismatched with the creative.',
-        color: 'text-red-500',
-        bg: 'bg-red-50',
-        border: 'border-red-100',
-        badge: 'bg-red-100 text-red-700',
-        dot: 'bg-red-500',
+        color: 'text-bad',
+        bg: 'bg-bad-bg',
+        border: 'border-bad/20',
+        badge: 'bg-bad-bg text-bad-ink',
+        dot: 'bg-bad',
     },
 }
 
 const CHANNEL_ORDER: ContextChannel[] = ['Retail', 'E-commerce', 'Social']
 
 const CHANNEL_CONFIG: Record<ContextChannel, { color: string; bg: string }> = {
-    'Retail': { color: 'text-purple-700', bg: 'bg-purple-50' },
-    'E-commerce': { color: 'text-blue-700', bg: 'bg-blue-50' },
-    'Social': { color: 'text-pink-700', bg: 'bg-pink-50' },
+    'Retail': { color: 'text-foreground', bg: 'bg-muted' },
+    'E-commerce': { color: 'text-foreground', bg: 'bg-muted' },
+    'Social': { color: 'text-foreground', bg: 'bg-muted' },
 }
 
 function InlineCard({ ctx, report }: { ctx: ContextCard; report: Report }) {
@@ -67,7 +67,7 @@ function InlineCard({ ctx, report }: { ctx: ContextCard; report: Report }) {
                     <span className={`text-xs font-semibold uppercase tracking-wider ${cfg.color}`}>
                         {cfg.label}
                     </span>
-                    <Badge className={`text-[10px] px-2 h-4 border-0 ${chCfg.bg} ${chCfg.color}`}>
+                    <Badge className={`text-label px-2 h-4 border-0 ${chCfg.bg} ${chCfg.color}`}>
                         {ctx.channel}
                     </Badge>
                 </div>
@@ -78,7 +78,7 @@ function InlineCard({ ctx, report }: { ctx: ContextCard; report: Report }) {
 
                 {/* Audience */}
                 <div className="space-y-1">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <p className="text-label font-semibold uppercase tracking-wider text-muted-foreground">
                         What people are doing here
                     </p>
                     <p className="text-sm text-muted-foreground leading-relaxed">{ctx.audience}</p>
@@ -86,7 +86,7 @@ function InlineCard({ ctx, report }: { ctx: ContextCard; report: Report }) {
 
                 {/* Fixes for this context */}
                 <div className="space-y-1.5">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <p className="text-label font-semibold uppercase tracking-wider text-muted-foreground">
                         Fixes for this context
                     </p>
                     <div className={`grid gap-3 ${hasImage ? 'grid-cols-2' : 'grid-cols-1'}`}>
@@ -103,12 +103,12 @@ function InlineCard({ ctx, report }: { ctx: ContextCard; report: Report }) {
                                         key={i}
                                         onClick={() => setActiveObsIndex(activeObsIndex === i ? null : i)}
                                         className={`w-full text-left p-3 rounded-lg border transition-colors text-xs ${activeObsIndex === i
-                                                ? 'bg-amber-100 border-amber-400 text-amber-900'
-                                                : 'bg-amber-50 hover:bg-amber-100 border-amber-100 text-amber-900'
+                                                ? 'bg-warn-bg border-warn text-warn-ink'
+                                                : 'bg-warn-bg hover:bg-warn-bg border-warn/20 text-warn-ink'
                                             }`}
                                     >
                                         <p className="font-medium mb-1">{obs.label}</p>
-                                        <p className="leading-relaxed text-[11px] text-amber-800/80">{obs.detail}</p>
+                                        <p className="leading-relaxed text-label text-warn-ink/80">{obs.detail}</p>
                                     </button>
                                 ))
                             )}
@@ -153,7 +153,7 @@ function InlineCard({ ctx, report }: { ctx: ContextCard; report: Report }) {
                                     </svg>
                                     {activeObs?.boundingBox && (
                                         <div
-                                            className="absolute border-2 border-amber-400 bg-amber-400/10 rounded-sm transition-all duration-200"
+                                            className="absolute border-2 border-zinc-900 bg-zinc-900/10 ring-1 ring-white/80 rounded-sm transition-all duration-200"
                                             style={{
                                                 left: `${activeObs.boundingBox.x}%`,
                                                 top: `${activeObs.boundingBox.y}%`,
@@ -161,16 +161,16 @@ function InlineCard({ ctx, report }: { ctx: ContextCard; report: Report }) {
                                                 height: `${activeObs.boundingBox.h}%`,
                                             }}
                                         >
-                                            <div className="absolute -top-1 -left-1 w-2 h-2 bg-amber-400 rounded-full" />
-                                            <div className="absolute -top-1 -right-1 w-2 h-2 bg-amber-400 rounded-full" />
-                                            <div className="absolute -bottom-1 -left-1 w-2 h-2 bg-amber-400 rounded-full" />
-                                            <div className="absolute -bottom-1 -right-1 w-2 h-2 bg-amber-400 rounded-full" />
+                                            <div className="absolute -top-1 -left-1 w-2 h-2 bg-zinc-900 ring-1 ring-white rounded-full" />
+                                            <div className="absolute -top-1 -right-1 w-2 h-2 bg-zinc-900 ring-1 ring-white rounded-full" />
+                                            <div className="absolute -bottom-1 -left-1 w-2 h-2 bg-zinc-900 ring-1 ring-white rounded-full" />
+                                            <div className="absolute -bottom-1 -right-1 w-2 h-2 bg-zinc-900 ring-1 ring-white rounded-full" />
                                         </div>
                                     )}
                                 </div>
                                 {/* Subtle hint below the image */}
                                 {ctx.status !== 'run-it' && (
-                                    <p className="text-[11px] text-muted-foreground">
+                                    <p className="text-label text-muted-foreground">
                                         Click a fix to highlight it
                                     </p>
                                 )}
@@ -181,13 +181,13 @@ function InlineCard({ ctx, report }: { ctx: ContextCard; report: Report }) {
 
                 {/* Strengths */}
                 <div className="space-y-1.5">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <p className="text-label font-semibold uppercase tracking-wider text-muted-foreground">
                         What's working
                     </p>
                     <ul className="space-y-1">
                         {ctx.strengths.map((s, i) => (
                             <li key={i} className="flex items-start gap-2 text-xs text-muted-foreground">
-                                <CheckCircle2 className="w-3.5 h-3.5 text-green-500 flex-shrink-0 mt-0.5" />
+                                <CheckCircle2 className="w-3.5 h-3.5 text-good flex-shrink-0 mt-0.5" />
                                 {s}
                             </li>
                         ))}
@@ -260,7 +260,7 @@ export function ContextsTab({ data, report, analysisStatus, onConfirmDetails }: 
                 <div className="space-y-2">
                     <div>
                         <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Context summary</h3>
-                        <p className="text-[11px] text-muted-foreground/70 mt-0.5">Click a card to filter contexts by status.</p>
+                        <p className="text-label text-muted-foreground/70 mt-0.5">Click a card to filter contexts by status.</p>
                     </div>
                     <div className="grid grid-cols-3 gap-3">
                         {(['run-it', 'fix-first', 'wrong-context'] as const).map(s => {
@@ -277,7 +277,7 @@ export function ContextsTab({ data, report, analysisStatus, onConfirmDetails }: 
                                             <p className={`text-xl font-bold tabular-nums ${cfg.color}`}>{counts[s]}</p>
                                             <p className={`text-xs font-semibold ${cfg.color}`}>{cfg.label}</p>
                                         </div>
-                                        <p className="text-[10px] text-muted-foreground leading-snug mt-0.5">{cfg.description}</p>
+                                        <p className="text-label text-muted-foreground leading-snug mt-0.5">{cfg.description}</p>
                                     </div>
                                 </button>
                             )
@@ -292,7 +292,7 @@ export function ContextsTab({ data, report, analysisStatus, onConfirmDetails }: 
                             {activeFilter === 'all' ? 'All contexts' : `${STATUS_CONFIG[activeFilter].label} contexts`}
                         </h3>
                         {activeFilter !== 'all' && (
-                            <button onClick={() => setActiveFilter('all')} className="text-[11px] text-muted-foreground underline underline-offset-2 hover:text-foreground">
+                            <button onClick={() => setActiveFilter('all')} className="text-label text-muted-foreground underline underline-offset-2 hover:text-foreground">
                                 Clear filter
                             </button>
                         )}
@@ -327,7 +327,7 @@ export function ContextsTab({ data, report, analysisStatus, onConfirmDetails }: 
                                 <div key={channel}>
                                     {/* Channel header */}
                                     <div className="px-4 py-1.5 border-b border-t bg-muted/20">
-                                        <span className={`text-[10px] font-semibold uppercase tracking-wider ${CHANNEL_CONFIG[channel].color}`}>
+                                        <span className={`text-label font-semibold uppercase tracking-wider ${CHANNEL_CONFIG[channel].color}`}>
                                             {channel}
                                         </span>
                                     </div>
@@ -348,11 +348,11 @@ export function ContextsTab({ data, report, analysisStatus, onConfirmDetails }: 
                                                 >
                                                     <div>
                                                         <p className="text-xs font-medium">{ctx.name}</p>
-                                                        <p className="text-[10px] text-muted-foreground/60 mt-0.5 leading-tight">
+                                                        <p className="text-label text-muted-foreground/60 mt-0.5 leading-tight">
                                                             {ctx.environmentDescription}
                                                         </p>
                                                     </div>
-                                                    <div className="hidden sm:flex items-center gap-1 text-[11px] text-muted-foreground whitespace-nowrap">
+                                                    <div className="hidden sm:flex items-center gap-1 text-label text-muted-foreground whitespace-nowrap">
                                                         <Clock className="w-3 h-3" />
                                                         {ctx.exposureTime}
                                                     </div>

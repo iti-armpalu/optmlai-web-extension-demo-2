@@ -1,4 +1,5 @@
 'use client'
+import { OptmlMark } from '@/components/brand/optml-mark'
 
 import { useState, useMemo, useEffect } from 'react'
 import {
@@ -33,18 +34,18 @@ function formatDate(date: Date) {
 
 function StatusBadge({ status }: { status: Report['status'] }) {
     if (status === 'complete') return (
-        <span className="flex items-center gap-1 text-[10px] font-medium text-green-700 bg-green-100 px-1.5 py-0.5 rounded-full whitespace-nowrap">
+        <span className="flex items-center gap-1 text-label font-medium text-good-ink bg-good-bg px-1.5 py-0.5 rounded-full whitespace-nowrap">
             <CheckCircle2 className="w-2.5 h-2.5" /> Complete
         </span>
     )
     if (status === 'error') return (
-        <span className="flex items-center gap-1 text-[10px] font-medium text-red-700 bg-red-100 px-1.5 py-0.5 rounded-full whitespace-nowrap">
+        <span className="flex items-center gap-1 text-label font-medium text-bad-ink bg-bad-bg px-1.5 py-0.5 rounded-full whitespace-nowrap">
             <AlertCircle className="w-2.5 h-2.5" /> Error
         </span>
     )
     return (
-        <span className="flex items-center gap-1 text-[10px] font-medium text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded-full whitespace-nowrap">
-            <div className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" /> Pending
+        <span className="flex items-center gap-1 text-label font-medium text-warn-ink bg-warn-bg px-1.5 py-0.5 rounded-full whitespace-nowrap">
+            <div className="w-2 h-2 rounded-full bg-warn animate-pulse" /> Pending
         </span>
     )
 }
@@ -54,12 +55,7 @@ function ReportThumbnail({ url, label }: { url?: string; label: string }) {
     if (hasImage) return <img src={url} alt={label} className="w-full h-full object-cover" />  // eslint-disable-line
     return (
         <div className="w-full h-full bg-muted flex items-center justify-center">
-            <svg viewBox="0 0 16 16" fill="none" className="w-6 h-6">
-                <rect x="1" y="1" width="6" height="6" rx="1.5" fill="#ccc" />
-                <rect x="9" y="1" width="6" height="6" rx="1.5" fill="#ccc" opacity="0.5" />
-                <rect x="1" y="9" width="6" height="6" rx="1.5" fill="#ccc" opacity="0.5" />
-                <rect x="9" y="9" width="6" height="6" rx="1.5" fill="#ccc" opacity="0.25" />
-            </svg>
+            <OptmlMark className="w-6 h-6 text-muted-foreground/40" />
         </div>
     )
 }
@@ -119,7 +115,7 @@ function ReportCardGrid({ report, onOpen, onRename, onDelete }: {
                 ) : (
                     <p className="text-sm font-semibold truncate">{label}</p>
                 )}
-                <div className="flex items-center gap-1 text-[11px] text-muted-foreground mt-0.5">
+                <div className="flex items-center gap-1 text-label text-muted-foreground mt-0.5">
                     <Clock className="w-3 h-3" />{formatDate(report.createdAt)}
                 </div>
             </div>
@@ -149,7 +145,7 @@ function ReportRowList({ report, onOpen, onRename, onDelete }: {
                 ) : (
                     <p className="text-xs font-medium truncate">{label}</p>
                 )}
-                <div className="flex items-center gap-1 text-[10px] text-muted-foreground mt-0.5">
+                <div className="flex items-center gap-1 text-label text-muted-foreground mt-0.5">
                     <Clock className="w-2.5 h-2.5" />{formatDate(report.createdAt)}
                 </div>
             </div>
@@ -222,13 +218,8 @@ export function AllReportsDrawer({
                 {/* ── Top bar ── */}
                 <div className="flex items-center gap-3 px-5 py-3 border-b flex-shrink-0 bg-muted/30">
                     {/* Logo */}
-                    <div className="w-5 h-5 rounded bg-neutral-900 flex items-center justify-center flex-shrink-0">
-                        <svg viewBox="0 0 16 16" fill="none" className="w-3 h-3">
-                            <rect x="1" y="1" width="6" height="6" rx="1.5" fill="white" />
-                            <rect x="9" y="1" width="6" height="6" rx="1.5" fill="white" opacity="0.5" />
-                            <rect x="1" y="9" width="6" height="6" rx="1.5" fill="white" opacity="0.5" />
-                            <rect x="9" y="9" width="6" height="6" rx="1.5" fill="white" opacity="0.25" />
-                        </svg>
+                    <div className="w-5 h-5 rounded-[23.4%] bg-primary text-primary-foreground flex items-center justify-center flex-shrink-0">
+                        <OptmlMark className="size-3" />
                     </div>
                     <span className="text-xs font-medium text-muted-foreground">All reports</span>
                     <span className="text-xs text-muted-foreground/50">{reports.length}</span>
